@@ -9,7 +9,7 @@ say(){ printf "\n\033[1;34m==> %s\033[0m\n" "$1"; }
 ok(){  printf "\033[1;32m✔ %s\033[0m\n" "$1"; }
 die(){ printf "\n\033[1;31m✘ %s\033[0m\n%s\n" "$1" "Take a screenshot of this window and WhatsApp it to Edmund." ; exit 1; }
 
-case "$NAME" in charles|chelzi) ;; *) die "Name missing. The line must end with your name, e.g. ... bash -s chelzi" ;; esac
+case "$NAME" in charles|chelzi|jl) ;; *) die "Name missing. The line must end with your name, e.g. ... bash -s chelzi" ;; esac
 [ "$(uname)" = "Darwin" ] || die "This setup is for a Mac."
 
 printf "\n\033[1mECM team setup for %s\033[0m\nThis takes about 10 minutes. Leave this window open.\n" "$NAME"
@@ -30,13 +30,13 @@ ok "Homebrew ready"
 # 2. Tools (only what is missing)
 say "Step 2 of 5: installing GitHub and video tools"
 NEED=""; command -v gh >/dev/null 2>&1 || NEED="$NEED gh"
-if [ "$NAME" = "chelzi" ]; then
+if [ "$NAME" = "chelzi" ] || [ "$NAME" = "jl" ]; then
   command -v ffmpeg >/dev/null 2>&1 || NEED="$NEED ffmpeg"
   command -v whisper-cli >/dev/null 2>&1 || NEED="$NEED whisper-cpp"
 fi
 [ -z "$NEED" ] || brew install -q $NEED || die "Tool install stopped."
 git --version >/dev/null 2>&1 || die "git is missing. Apple's developer tools did not install."
-if [ "$NAME" = "chelzi" ]; then
+if [ "$NAME" = "chelzi" ] || [ "$NAME" = "jl" ]; then
   /usr/bin/python3 -c "import PIL, faster_whisper" 2>/dev/null || /usr/bin/python3 -m pip install --user -q --disable-pip-version-check --no-warn-script-location pillow faster-whisper || die "Python video tools did not install."
   M="$HOME/.claude/workspace/models/ggml-small.bin"
   if [ ! -s "$M" ]; then
